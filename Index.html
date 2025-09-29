@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<body background="MercadoLibre.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Citas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 2em;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5em;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .form-group button {
+            width: 100%;
+            padding: 1em;
+            border: none;
+            background-color: #007BFF;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .form-group button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Agendar una Cita</h2>
+    <form id="appointmentForm">
+        <div class="form-group">
+            <label for="clientName">Nombre completo</label>
+            <input type="text" id="clientName" name="clientName" required>
+        </div>
+        <div class="form-group">
+            <label for="appointmentDate">Fecha</label>
+            <input type="date" id="appointmentDate" name="appointmentDate" required>
+        </div>
+        <div class="form-group">
+            <label for="appointmentTime">Hora</label>
+            <input type="time" id="appointmentTime" name="appointmentTime" required>
+        </div>
+        <div class="form-group">
+            <label for="appointmentDuration">Duración (minutos)</label>
+            <select id="appointmentDuration" name="appointmentDuration" required>
+                <option value="15">15 minutos</option>
+                <option value="30">30 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="60">1 hora</option>
+            </select>
+        </div>
+      <div class="form-group">
+    <label for="appointmentLocation">Ubicación (Sala)</label>
+    <select id="appointmentLocation" name="appointmentLocation" required>
+        <option value="OTCINT">OTC INTERNO</option>
+        <option value="OTCEXT">OTC EXTERNO</option>
+    </select>
+</div>
+        <div class="form-group">
+            <button type="submit">Agendar Cita</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('appointmentForm');
+    const googleAppsScriptURL = ("https://script.google.com/macros/s/AKfycbw6lmk7lGKXPMLgKz7vhi770yPu3CArWVVIZuxHZbefbuQPNf48uBdRMfan21QbfeE/exec");
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const data = new URLSearchParams(formData);
+
+        fetch(googleAppsScriptURL, {
+            method: 'POST',
+            body: data,
+        })
+        .then(response => response.json())
+        .then(result => {
+            alert(result.message);
+            if (result.status === 'success') {
+                form.reset();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Ocurrió un error al agendar la cita. Por favor, intenta de nuevo.");
+        });
+    });
+</script>
+
+</body>
+</html>
